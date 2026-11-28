@@ -1,0 +1,21 @@
+{
+  "evidence_status": "recovered terminal excerpts plus inspected cache log and reported post-experiment source/repository inspection",
+  "command": "time timeout 15m lake env lean RH_Dell_Demo.lean",
+  "elapsed_seconds": 28.319,
+  "exit_code": 0,
+  "hardware": "Dell Latitude 7390 2-in-1",
+  "architecture": "x86-64",
+  "usable_memory_gib_approx": 14,
+  "reported_rh_cache_modules": 802,
+  "reported_no_build_check": "passed",
+  "source_commit": "7c4ccbd64d02774b0a5b40a5f923f5b7a18e8abc",
+  "lean_version": "4.37.0-rc1",
+  "scope": "cached theorem import and reuse; not independent checking of the full imported proof",
+  "cache_fragment_provenance": "Dell cache preparation, identified in the recovered reconciliation",
+  "cache_log_terminal_line": "Checking with lake build --no-build...",
+  "cache_exit_code": 0,
+  "cache_exit_code_source": "separate recovered contemporaneous terminal excerpt: CACHE EXIT CODE: 0",
+  "demo_sha256": "75e1ad40c7c725503ae2318d8c56a8419a7d2826feb5295136c8a0ef574fe06b",
+  "demo_hash_status": "locally recomputed packaged transcription matches reported preserved-file hash",
+  "repository_inspection_status": "reported post-experiment inspection of the Dell"
+}

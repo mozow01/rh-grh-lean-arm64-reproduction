@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: Please cite the technical verification note specified in preferred-citation.
+type: dataset
+title: Independent Reproduction of the Riemann Hypothesis Lean Verification on NVIDIA DGX Spark (ARM64)
+authors:
+- family-names: Molnár
+  given-names: Zoltán Gábor
+  affiliation: Department of Algebra and Geometry, Institute of Mathematics, Faculty of Natural Sciences, Budapest University
+    of Technology and Economics, Budapest, Hungary
+  email: molnar.zoltan.gabor@ttk.bme.hu
+abstract: Evidence and technical report for reproduction of compact RH and Dirichlet-GRH Lean verification on ARM64 hardware,
+  with a separate cached theorem-reuse experiment with recovered terminal evidence. See the evidence inventory for provenance
+  and limitations.
+keywords:
+- Riemann Hypothesis
+- generalized Riemann hypothesis
+- Lean 4
+- formal verification
+- proof assistants
+- independent verification
+- reproducibility
+preferred-citation:
+  type: report
+  title: Independent Reproduction of the Riemann Hypothesis Lean Verification on NVIDIA DGX Spark (ARM64)
+  authors:
+  - family-names: Molnár
+    given-names: Zoltán Gábor
+    affiliation: Department of Algebra and Geometry, Institute of Mathematics, Faculty of Natural Sciences, Budapest University
+      of Technology and Economics, Budapest, Hungary
+    email: molnar.zoltan.gabor@ttk.bme.hu
+  notes: Technical verification note; final Overleaf-generated PDF pending. No publication date, DOI, or license has been
+    assigned.

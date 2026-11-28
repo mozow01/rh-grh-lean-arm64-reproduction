@@ -1,0 +1,203 @@
+% Self-contained AMS mathematical verification note.
+% Overleaf: compiler pdfLaTeX; main document REPORT.tex.
+% The final PDF is pending author compilation and subsequent validation.
+% No local paths, external bibliography, figures, or custom class files are needed.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xurl}
+\usepackage{listings}
+\usepackage[unicode,hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\urlstyle{same}
+\lstset{basicstyle=\small\ttfamily,columns=fullflexible,
+  keepspaces=true,showstringspaces=false,breaklines=true,
+  aboveskip=\smallskipamount,belowskip=\smallskipamount}
+\hypersetup{
+  pdftitle={Independent Reproduction of the Riemann Hypothesis Lean Verification on NVIDIA DGX Spark (ARM64)},
+  pdfauthor={Zoltán Gábor Molnár},
+  pdfsubject={Mathematical verification note: RH and Dirichlet GRH},
+  pdfkeywords={Riemann Hypothesis, generalized Riemann hypothesis, Lean 4,
+    formal verification, proof assistants, independent verification, reproducibility}
+}
+
+\title[RH Verification on ARM64]
+{Independent Reproduction of the Riemann Hypothesis
+Lean Verification on NVIDIA DGX Spark (ARM64)}
+\author{Zoltán Gábor Molnár}
+\address{Department of Algebra and Geometry,
+Institute of Mathematics,
+Faculty of Natural Sciences,
+Budapest University of Technology and Economics,
+Budapest, Hungary}
+\email{molnar.zoltan.gabor@ttk.bme.hu}
+\subjclass[2020]{Primary 68V20; Secondary 68V15}
+\keywords{Riemann Hypothesis, generalized Riemann hypothesis, Lean 4,
+formal verification, proof assistants, independent verification, reproducibility}
+\date{}
+
+\begin{document}
+\begin{abstract}
+Five formal targets expressing the Riemann Hypothesis (RH) and GRH for Dirichlet $L$-functions were checked within an exported environment for which different proof checkers reported processing more than 204,000 declarations: lean4lean checked 204,580, while con-leche and con-ron each accepted 204,583. All seven recorded checker invocations accepted the solution. This note documents successful reproduction of the complete paranoid Comparator workflow for the compact Lean formalization on an NVIDIA DGX Spark (ARM64). The counts make visible the formal infrastructure behind the concise target statements. A complementary experiment reused a cached RH theorem on a conventional Dell laptop. The contribution is an independently inspectable verification record, not a new proof or a claim of first verification.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+The formal verification of a mathematical proof is fundamentally different from its traditional examination: rather than assessing the argument through mathematical reading, a proof assistant checks that explicitly constructed proof terms establish precisely specified propositions. The recent Lean formalization of the Riemann Hypothesis and its generalization to Dirichlet $L$-functions provides a particularly striking instance of this approach \cite{ref1,ref3,ref7}. Following the original formalization and its subsequent shorter versions, the verification procedures have already been successfully executed by other researchers \cite{ref9,ref10}. The purpose of the present note is more modest: to document an independent reproduction of the compact version's verification on an ARM64 computer, to examine what the recorded checks establish, and to illustrate how the resulting formalized theorem can be used on an ordinary laptop. The following summary gives the principal quantitative observations from these computations.
+
+
+\noindent\begin{minipage}{\linewidth}
+\subsection*{Verification at a glance}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}Y>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+\toprule
+\textbf{Observation} & \textbf{Result} \\
+\midrule
+Formal theorem targets & 5 \\
+Compact-project Lean modules built & 794 \\
+Mathlib build records in Comparator & 8,625 \\
+lean4lean declarations checked & 204,580 \\
+con-leche / con-ron declarations accepted & 204,583 each, verified mode \\
+Successful checker invocations & 7, with 6 distinct labels \\
+Source-build duration & 48 min 44 s; exit 0 \\
+Paranoid Comparator duration & 3 h 47 min 15 s; exit 0 \\
+Cached RH theorem reuse on Dell & 28.319 s; exit 0 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{minipage}
+
+Targets, source modules, build-log records, and checker-reported declarations are different counting units. The declaration totals are not counts of distinct RH theorems or of declarations all newly created by this project; uniqueness is not asserted. They do not measure mathematical complexity. The Dell observation concerns a different source edition, toolchain, and workload. Every entry is traced in the quantitative evidence summary.
+
+
+\section{What mathematical statements were checked?}
+
+The compact project's interface specifies five targets:
+
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.46\textwidth}Y@{}}
+\toprule
+\textbf{Target} & \textbf{Mathematical content} \\
+\midrule
+\texttt{riemannHypothesis} & Mathlib's \texttt{RiemannHypothesis} \\
+\texttt{riemannZeta\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}re} & Zeta zeros other than negative even integers, with the pole point excluded, satisfy $\operatorname{Re}(s)=\tfrac{1}{2}$ \\
+\texttt{LFunction\_\allowbreak{}ne\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}half\_\allowbreak{}lt\_\allowbreak{}re} & Dirichlet $L$-functions are nonzero for $\operatorname{Re}(s)>\tfrac{1}{2}$, except for the principal-character pole \\
+\texttt{LFunction\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}re} & Dirichlet $L$-function zeros in $0<\operatorname{Re}(s)<1$ satisfy $\operatorname{Re}(s)=\tfrac{1}{2}$ \\
+\texttt{LFunction\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}re\_\allowbreak{}of\_\allowbreak{}isPrimitive} & The preceding assertion for primitive characters \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The Dirichlet statements quantify over nonzero natural moduli and $\mathbb{C}$-valued characters. ``GRH'' here therefore means Dirichlet GRH. The zeta formulation explicitly excludes $s=1$, distinguishing the analytic pole from the total function used in Lean. The precise declarations are given by the pinned project interface and Mathlib definition \cite{ref5,ref7}.
+
+
+The source descends from Levent Alpöge's approximately 17-million-line formalization, released on 20 November 2026 \cite{ref1,ref3,ref9}. Sernau and Anthropic collaborators produced readable and compact editions of approximately 300,000 and 76,000 code lines respectively \cite{ref7,ref10}. Andrew Sutherland had already verified the original and both shorter editions, including paranoid Comparator acceptance of the compact edition on two machines \cite{ref9,ref10}. Michael Rubinstein also reported a successful \texttt{lake comparator -{}-paranoid} check of the compact edition; the Waterloo cluster disallowed Comparator's sandbox, so his run disabled it \cite{ref6}. Sho Sonoda reported a successful compact-edition build and standard Comparator run on AArch64 at RIKEN R-CCS, with nanoda and the Lean default kernel accepting the solution \cite{ref8}. These prior results are acknowledged without asserting identity of the editions' complete formal environments.
+
+
+The Spark experiment used the compact project \cite{ref7} at \texttt{72fead10\allowbreak{}2f663d5c\allowbreak{}7a407964\allowbreak{}a13dc0cf\allowbreak{}9d977207}, Lean 4.35.0, and Mathlib \texttt{56a00585\allowbreak{}5ea17e0b\allowbreak{}0958f73e\allowbreak{}c801ae14\allowbreak{}0b0a1679} \cite{ref5}. The source pins were inspected locally and corroborated by recovered post-execution checks of the preserved Spark directories.
+
+
+\section{What did the Comparator actually do?}
+
+Lean represents a proposition as a type and a proof as a term. Its kernel checks the term against that type under the rules of dependent type theory and the declarations it uses. The relevant object is thus more than a displayed theorem statement: checking its proof also requires its formal dependencies.
+
+
+Comparator builds and exports a challenge and a solution. In Lean 4.35.0, it compares target declarations' names, universe parameters, and types, then traverses relevant dependencies to compare their declarations. Agreement of theorem names alone is insufficient. A separate audit follows solution-target dependencies and rejects axioms outside the whitelist. See \cite{ref2}, \texttt{Compare.lean} and \texttt{Axioms.lean}.
+
+
+The permitted axioms are \texttt{propext}, \texttt{Quot.sound}, and \texttt{Classical.choice}: propositional extensionality, quotient soundness, and classical choice. They are standard foundational assumptions, not additional hypotheses about RH. The challenge's placeholder proofs do not permit \texttt{sorryAx} in the solution.
+
+
+Statement matching and axiom auditing precede the kernel stages in the version-pinned implementation \cite{ref2}, \texttt{Check.lean}. The final positive verdict therefore supports their success under that implementation and configuration. The log does not print separate matching verdicts or per-target axiom lists.
+
+
+The source build imported precompiled Mathlib artifacts while freshly compiling the compact project's 794 modules. Comparator ran in a separate clean checkout with Bubblewrap and additionally compiled dependencies before exporting and checking the solution. Cached import and independent checking of exported proofs are distinct operations.
+
+
+\section{Results and the scale of the dependency environment}
+
+The five target declarations are concise, but they sit within a substantial formal dependency environment. The log reports \texttt{checked 204580 declarations} for lean4lean and \texttt{accepted 204583 declarations (-{}-verified)} for each of con-leche and con-ron. These are checker-specific reports about the exported environments they processed. The three-declaration difference remains unexplained; no common counting convention is imposed.
+
+
+The same log contains 8,625 \texttt{Built Mathlib...} records, including the aggregate Mathlib module. This counts compilation messages, not declarations, and shows that the paranoid workflow involved substantial dependency compilation as well as proof export and checking. Neither the compilation-record total nor the declaration counts determine proof-object size or computational complexity.
+
+
+The recorded acceptance order is nanoda, Lean paranoid, lean4lean, nanoda again, con-leche in verified mode, con-ron in verified mode, and Lean default. The terminal verdict is \texttt{Your solution is okay!}. These are seven successful invocations with six labels, not seven independent implementations: nanoda occurs twice, and Lean's default and paranoid kernels are related variants. Agreement across implementations strengthens confidence against an error confined to one checker while retaining shared assumptions about the exported input and logic.
+
+
+The source build completed 9,843 Lake jobs on 26 November 2026 in 48 min 44 s; Comparator completed on 27 November in 3 h 47 min 15 s. Both exited 0. These are whole-workflow intervals derived from log timestamps; Comparator's interval includes dependency preparation, compilation, export, matching, auditing, and checking.
+
+
+Recovered execution settings specify CPUs 0--7 and memory ceilings of 48 GiB for the build and 72 GiB for Comparator. The appendix records the complete recovered settings. Matching SHA-256 values reported from Spark and Dell agree with the inspected original logs. Public logs preserve the results with only transient identifiers redacted. Post-execution source, configuration, and software observations strengthen provenance without attesting every historical executable. The evidence inventory records these distinctions and precise line references.
+
+
+\section{Reuse of the RH theorem on a laptop}
+
+The complementary experiment used a Dell Latitude 7390 2-in-1, x86-64, with approximately 14 GiB usable RAM. Its community repository revision \cite{ref4}, \texttt{7c4ccbd6\allowbreak{}4d02774b\allowbreak{}0a5b40a5\allowbreak{}f923f5b7\allowbreak{}a18e8abc}, derives from the readable edition and uses Lean 4.37.0-rc1. It is not the compact Spark source edition or toolchain.
+
+
+The inspected cache log records 802 mapped RH modules and reaches the no-build check; a separate recovered terminal excerpt records \texttt{CACHE EXIT CODE: 0}. After importing \texttt{Main}, the demonstration queries the RH and Dirichlet-GRH declarations and proves:
+
+
+\begin{lstlisting}
+theorem RH_on_my_Dell : RiemannHypothesis := by
+  exact riemannHypothesis
+\end{lstlisting}
+
+The preserved source's checksum matches the packaged demonstration. The recovered command \texttt{time timeout 15m lake env lean RH\_\allowbreak{}Dell\_\allowbreak{}Demo.lean} completed in 28.319 s with exit code 0. This is the time for import and reuse, excluding cache preparation.
+
+
+The contrast is between checking a proof environment and using an available theorem in subsequent formal work. Importing cached declarations does not independently replay their complete proofs; the short new proof refers to the imported RH constant. The two machines' timings are not a performance comparison.
+
+
+\section{Scope and conclusion}
+
+This is one successful reproduction of a formal verification workflow, not a controlled hardware benchmark. Configured limits are reported; peak resource consumption was not measured.
+
+
+The mathematical interpretation of the formal statements, foundational logic, export handling, statement matching, axiom audit, and kernel implementations remain part of the trust account. Machine acceptance does not provide human understanding of the mathematical argument. Within this scope, the inspectable record connects five target statements to the large dependency environment checked on ARM64, and distinguishes that verification from subsequent theorem reuse.
+
+
+\textbf{AI disclosure.} The creators document AI assistance in the original formalization and shorter editions. AI also assisted workflow planning, output interpretation, evidence organization, and drafting here. Executed Lean/Comparator programs and their checkers produced the verdicts. The human author remains responsible for the scientific claims; no AI system is a coauthor. This revision involved no new proof-checking run.
+
+
+\begin{thebibliography}{10}
+\bibitem{ref1} Levent Alpöge, \emph{[Announcement of the Riemann Hypothesis formalization]}, untitled online note, November 2026, \href{https://alpo.ge/remark.pdf}{\nolinkurl{alpo.ge/remark.pdf}}.
+
+\bibitem{ref2} Lean FRO, \emph{Lean 4: Comparator}, source code, version 4.35.0, 2026, \href{https://github.com/leanprover/lean4/tree/v4.35.0}{Lean 4 repository}; cited files: \href{https://github.com/leanprover/lean4/blob/v4.35.0/src/lake/Lake/Check/Compare.lean}{Compare.lean}, \href{https://github.com/leanprover/lean4/blob/v4.35.0/src/lake/Lake/Check/Axioms.lean}{Axioms.lean}, and \href{https://github.com/leanprover/lean4/blob/v4.35.0/src/lake/Lake/CLI/Check.lean}{Check.lean}.
+
+\bibitem{ref3} Lean FRO and Mathlib Initiative, \emph{Lean verification of the Riemann Hypothesis}, Lean community blog, 21 November 2026, \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{community blog post}.
+
+\bibitem{ref4} Lean prover community, \emph{Riemann Hypothesis}, source code, revision \texttt{7c4ccbd6}, 2026, \href{https://github.com/leanprover-community/riemann-hypothesis/blob/7c4ccbd64d02774b0a5b40a5f923f5b7a18e8abc/README.md}{RH repository}.
+
+\bibitem{ref5} Mathlib community, \emph{The Lean mathematical library}, source code, revision \texttt{56a00585}, 2026, \href{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679}{Mathlib repository}; cited file: \href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean}{RiemannZeta.lean}.
+
+\bibitem{ref6} Michael Rubinstein, \emph{An independent check of the short Lean proof of RH and GRH}, online verification report, updated 26 November 2026, \href{https://mrubinst.github.io/grh-lean-compact-check/}{Rubinstein's report}.
+
+\bibitem{ref7} Luke Sernau and collaborators, \emph{GRH for Dirichlet $L$-functions, in Lean 4}, source code, revision \texttt{72fead10}, 25 November 2026, \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207}{compact source repository}; cited file: \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean}{Statements.lean}.
+
+\bibitem{ref8} Sho Sonoda, \emph{Shorter proof: the repository lsernau/grh-lean}, in \emph{Independent build report on Alpöge's Lean formal proof of the Riemann Hypothesis}, 26 November 2026, \href{https://shosonoda.github.io/lean-rh-alpoge/grh.html}{Sonoda's report}.
+
+\bibitem{ref9} Andrew Sutherland, \emph{Verification files for the Lean proof of the Riemann Hypothesis}, Massachusetts Institute of Technology, 2026 (updated 27 November), \href{https://math.mit.edu/~drew/grh/}{MIT verification page}.
+
+\bibitem{ref10} \bysame, \emph{Verification files for the shorter Lean proof of RH and of GRH for Dirichlet $L$-functions}, Massachusetts Institute of Technology, 2026 (updated 27 November), \href{https://math.mit.edu/~drew/shortgrh/}{MIT shortened-proof page}.
+
+\end{thebibliography}
+
+\smallskip
+\noindent{\footnotesize Online sources accessed 27--28 November 2026; repository links retain the cited revisions.}
+
+\end{document}
