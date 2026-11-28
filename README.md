@@ -1,5 +1,7 @@
 # Independent RH/GRH Lean Verification on NVIDIA DGX Spark (ARM64)
 
+**Published verification note:** [Zenodo record](https://zenodo.org/records/24615971) · DOI: [https://doi.org/10.5281/zenodo.24615971](https://doi.org/10.5281/zenodo.24615971) · Publication date: 28 November 2026.
+
 **Read the manuscript:** [five-page AMS PDF](paper/REPORT.pdf), [Markdown](paper/REPORT.md), and [`amsart` source](paper/REPORT.tex). PDF validation and build provenance are recorded in [BUILD.md](BUILD.md).
 
 Author: **Zoltán Gábor Molnár**.

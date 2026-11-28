@@ -1,4 +1,4 @@
-# Final author review and remaining scope
+# Scientific qualifications and publication status
 
 ## Evidence now reconciled
 
@@ -16,15 +16,14 @@ The complete original Dell terminal capture and the earlier interrupted Comparat
 
 The three-declaration difference between lean4lean (204,580) and con-leche/con-ron (204,583 each) remains unexplained. The manuscript preserves each checker's report without treating the totals as counts of distinct RH theorems or mathematical complexity.
 
-## Author identity and remaining decisions
+## Author identity and publication decisions
 
-The author is Zoltán Gábor Molnár. The supplied affiliation is Department of Algebra and Geometry, Institute of Mathematics, Faculty of Natural Sciences, Budapest University of Technology and Economics, Budapest, Hungary. The intended public academic contact is molnar.zoltan.gabor@ttk.bme.hu. No ORCID was supplied.
+The author is Zoltán Gábor Molnár. The supplied affiliation is Department of Algebra and Geometry, Institute of Mathematics, Faculty of Natural Sciences, Budapest University of Technology and Economics, Budapest, Hungary. The intended public academic contact is molnar.zoltan.gabor@ttk.bme.hu. The published Zenodo record lists ORCID 0000-0001-7870-0179.
 
 The author has approved the scientific manuscript, including its formal-statement interpretation, recovered-evidence attribution, and AI disclosure.
 
-1. Review the implemented mixed-license scope in [LICENSE-NOTES.md](LICENSE-NOTES.md), including the retained GPLv3 Dell source and generated-record exceptions. No new Apache grant for that preserved source is established.
-2. Review the final public files and corrections, confirm the deposit version, and approve the rebuilt manual deposit package. A draft ZIP has already been created and inspected.
+The implemented mixed-license scope is recorded in [LICENSE-NOTES.md](LICENSE-NOTES.md), including the retained GPLv3 Dell source and generated-record exceptions. No new Apache grant for that preserved source is established. The final public files and deposit package were reviewed before publication.
 
 The manuscript does not assert identity of the original, readable, compact, and community formal environments, or identity with other researchers' proof exports. Machine verification and human mathematical understanding remain distinct.
 
-The intended destinations are the author's GitHub repository and manual **Zenodo** deposit. Its scientific content and five-page AMS PDF are approved, and license scopes are documented. The PDF remains in GitHub but will be uploaded separately from the reproducibility ZIP. Manual Zenodo deposit awaits review and publication of these repository corrections, a final ZIP rebuilt from the published commit, and deposit-version confirmation. No Zenodo upload or DOI reservation has occurred.
+The author's GitHub repository and [manual Zenodo deposit](https://zenodo.org/records/24615971) contain the approved scientific content. The five-page AMS PDF remains in GitHub and was deposited separately from the reproducibility ZIP. Zenodo published the record on 28 November 2026 under DOI `10.5281/zenodo.24615971`. The published ZIP is fixed at an earlier Git commit and does not include this later DOI metadata update.

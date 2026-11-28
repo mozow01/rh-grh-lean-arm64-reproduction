@@ -15,7 +15,7 @@ Verified against the filesystem on 28 November 2026. Every path below is relativ
 | [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md) | Manual publication checklist |
 | [README.md](README.md) | Package overview and navigation |
 | [SHA256SUMS](SHA256SUMS) | GitHub-repository checksums of all public files except this manifest itself |
-| [ZENODO_METADATA.md](ZENODO_METADATA.md) | Zenodo metadata template |
+| [ZENODO_METADATA.md](ZENODO_METADATA.md) | Published Zenodo metadata |
 | [dell-experiment/README.md](dell-experiment/README.md) | Dell evidence provenance and reuse scope |
 | [dell-experiment/RH_Dell_Demo.lean](dell-experiment/RH_Dell_Demo.lean) | Preserved-source transcription matching the reported checksum |
 | [dell-experiment/result.json](dell-experiment/result.json) | Structured timing, exit status, and evidence attribution |
@@ -42,7 +42,7 @@ Verified against the filesystem on 28 November 2026. Every path below is relativ
 
 ## Included AMS PDF
 
-The self-contained `paper/REPORT.tex` uses the official AMS `amsart` class. The author-approved five-page `paper/REPORT.pdf` is included in GitHub and covered by the repository's root checksum manifest. Its metadata, text, and layout were inspected against the current revised source. [BUILD.md](BUILD.md) records the observed PDF metadata and author-supplied build provenance. For manual Zenodo deposit, the PDF will be uploaded separately as `RH_GRH_Verification_Note.pdf`, so the reproducibility ZIP will omit `paper/REPORT.pdf` and contain its own archive-specific root checksum manifest. The previous Writer PDF is not included.
+The self-contained `paper/REPORT.tex` uses the official AMS `amsart` class. The author-approved five-page `paper/REPORT.pdf` is included in GitHub and covered by the repository's root checksum manifest. Its metadata, text, and layout were inspected against the current revised source. [BUILD.md](BUILD.md) records the observed PDF metadata and author-supplied build provenance. In the [published Zenodo deposit](https://zenodo.org/records/24615971), the PDF appears separately as `RH_GRH_Verification_Note.pdf`; the reproducibility ZIP omits `paper/REPORT.pdf` and contains its own archive-specific root checksum manifest. The previous Writer PDF is not included.
 
 ## Private originals
 

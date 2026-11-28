@@ -1,23 +1,25 @@
-# Zenodo metadata draft
+# Published Zenodo metadata
 
-| Field | Prepared value / required action |
+[Published record](https://zenodo.org/records/24615971), 28 November 2026.
+
+| Field | Publication metadata and repository context |
 |---|---|
 | Title | Independent Reproduction of the Riemann Hypothesis Lean Verification on NVIDIA DGX Spark (ARM64) |
 | Manuscript title | Independent Reproduction of the Riemann Hypothesis Lean Verification on NVIDIA DGX Spark (ARM64) |
-| Resource | Technical report with supporting reproducibility materials; select the applicable publication/report type when creating the record |
+| Resource | Report with supporting reproducibility materials |
 | Creator | Zoltán Gábor Molnár |
 | Affiliation | Department of Algebra and Geometry, Institute of Mathematics, Faculty of Natural Sciences, Budapest University of Technology and Economics, Budapest, Hungary |
 | Corresponding author email | molnar.zoltan.gabor@ttk.bme.hu (intended public academic contact) |
 | Build status | Author-approved five-page AMS PDF included and inspected; see BUILD.md |
 | MSC 2020 | Primary 68V20; Secondary 68V15 |
-| ORCID | Not supplied; omit unless provided |
-| Publication date | Not assigned; enter the actual release date |
-| DOI | Not assigned or reserved; use only a DOI issued by Zenodo |
+| ORCID | [0000-0001-7870-0179](https://orcid.org/0000-0001-7870-0179), listed on the published record |
+| Publication date | 28 November 2026 (`2026-11-28`) |
+| DOI | [10.5281/zenodo.24615971](https://doi.org/10.5281/zenodo.24615971) |
 | License | Manuscript: CC BY 4.0. Original reproduction scripts: Apache-2.0. The archive has additional retained licenses and generated-record exceptions; see LICENSE-NOTES.md |
 | Language | English |
 | Keywords | Riemann Hypothesis; generalized Riemann hypothesis; Lean 4; formal verification; proof assistants; independent verification; reproducibility |
 | Experiment dates | Spark source build: 26 November 2026; successful Comparator retry: 27 November 2026 |
-| Version | Planned archive filename uses 1.0.0; confirm the deposit-record version before publication |
+| Version | No version value is specified in the published record; the ZIP filename includes `v1.0.0` |
 | Related works | Pinned source repositories and prior verification reports cited in the manuscript; these are not repositories owned by this study |
 
 ## Description
@@ -30,10 +32,10 @@ The records distinguish inspected evidence, derived elapsed intervals, author-su
 
 ## Manual deposit files and license description
 
-The author will manually upload two files: `RH_GRH_Verification_Note.pdf` and `RH_GRH_Reproducibility_v1.0.0.zip`. GitHub retains `paper/REPORT.pdf`, but the ZIP excludes it because the identical PDF is uploaded separately. The ZIP includes public manuscript sources, evidence, reproducibility files, metadata, licensing information, and the Dell demonstration. Its archive-specific root `SHA256SUMS` must cover the archived files without `paper/REPORT.pdf`; the GitHub root manifest continues to cover the PDF. An earlier draft ZIP was created and inspected. Rebuild the final ZIP from the reviewed, pushed Git commit, include all license texts and upstream notices, validate its checksums and contents, and record SHA-256 checksums for both upload files. Do not enable GitHub–Zenodo automatic archiving.
+The published record contains `RH_GRH_Verification_Note.pdf` and `RH_GRH_Reproducibility_v1.0.0.zip`. GitHub retains `paper/REPORT.pdf`, while the ZIP excludes that duplicate PDF. The ZIP contains the public manuscript sources, evidence, reproducibility files, metadata, licensing information, and Dell demonstration. Its archive-specific root `SHA256SUMS` covers the archived inventory without `paper/REPORT.pdf`; the GitHub root manifest continues to cover the PDF. The published archive is fixed at an earlier Git commit and does not contain this subsequent DOI metadata update. Keep GitHub–Zenodo automatic archiving disabled.
 
-Use **Creative Commons Attribution 4.0 International (CC BY 4.0)** as the manuscript's primary license. Add this scope statement to the deposit description:
+The manuscript's primary license is **Creative Commons Attribution 4.0 International (CC BY 4.0)**. The mixed-license scope is:
 
 > The original manuscript and explanatory documentation are licensed under CC BY 4.0. The two original reproduction scripts are separately licensed under Apache 2.0. Third-party configuration and excerpts retain their upstream licenses and attribution. The preserved Dell Lean demonstration retains its existing GPLv3 treatment. Generated logs and factual records have separately documented provenance and rights; no blanket copyright grant over third-party tool output is asserted. See LICENSE-NOTES.md in the accompanying archive for the complete file scopes and preserved earlier GPL grants.
 
-A primary manuscript license does not make every archive member CC BY 4.0. No DOI, release, upload, or automatic archiving has been created by this cleanup.
+A primary manuscript license does not make every archive member CC BY 4.0. This GitHub metadata update does not create a new DOI or change the published deposit.

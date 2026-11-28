@@ -42,7 +42,7 @@ These are embedded metadata values, not independently authenticated Overleaf bui
 
 The source remains self-contained apart from the standard TeX dependencies listed above. This review did not compile the source, install software, or run Lean or Comparator.
 
-## Integrity and manual publication
+## Integrity and publication
 
 The actual PDF and current source bytes are covered by [SHA256SUMS](SHA256SUMS). Both manifests use paths relative to the repository root; run from that root:
 
@@ -53,4 +53,4 @@ sha256sum --check evidence/SHA256SUMS
 
 The evidence manifest covers every file in `evidence/` except itself. The root manifest covers every public file except itself, including the evidence manifest and the PDF. Published sanitized-log hashes remain distinct from private original-log hashes.
 
-The revised PDF and current source are covered by the root manifest. Retain any subsequently supplied Overleaf compilation log privately after reviewing it for private paths. A draft Zenodo ZIP has been created and inspected; the final ZIP must be rebuilt from the reviewed GitHub commit after these corrections are committed and pushed. The PDF remains in this repository but will be uploaded separately, outside that ZIP. See [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md) for the remaining manual steps. No release, DOI, or Zenodo upload has occurred.
+The revised PDF and current source are covered by the root manifest. Retain any subsequently supplied Overleaf compilation log privately after reviewing it for private paths. The approved PDF and reproducibility ZIP were deposited separately in the [published Zenodo record](https://zenodo.org/records/24615971), DOI `10.5281/zenodo.24615971`, on 28 November 2026. The published ZIP predates this GitHub-only DOI metadata update and is unchanged. See [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md) for the publication record.
