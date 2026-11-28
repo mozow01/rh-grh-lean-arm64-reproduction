@@ -1,10 +1,10 @@
 # Build the AMS manuscript on Overleaf
 
-**Status: awaiting the final Overleaf-generated AMS PDF.** The manuscript source uses the official `amsart` class. It has not been compiled locally, and no final `paper/REPORT.pdf` is included. The previous LibreOffice-rendered PDF is preserved privately and is not the final AMS PDF. The final page count is not yet known.
+**Status: revised five-page AMS PDF included and inspected.** The current [paper/REPORT.pdf](paper/REPORT.pdf) contains the manuscript revision that reduces the Dell example to one paragraph and clarifies the Mathlib status. The author identified Overleaf as the compilation route; the PDF metadata identifies pdfTeX, but no Overleaf compilation log is in this repository. The source uses the official `amsart` class and A4 format. No local compilation was performed in this review.
 
-## Compile with pdfLaTeX
+## Compile future revisions with pdfLaTeX
 
-1. Upload `REPORT.tex` from the separately supplied Overleaf ZIP to a new Overleaf project. Alternatively, upload [paper/REPORT.tex](paper/REPORT.tex) on its own.
+1. Upload [paper/REPORT.tex](paper/REPORT.tex) to an Overleaf project.
 2. Set the main document to `REPORT.tex` and select **pdfLaTeX**. Use a current Overleaf TeX Live version.
 3. Recompile. Overleaf normally performs the additional passes needed for citations; recompile again if references are still unresolved.
 4. Review the compilation log for errors, undefined citations or references, missing fonts or characters, and overfull boxes. Inspect every PDF page, both tables, the bibliography, and clickable links.
@@ -21,16 +21,36 @@ The standard TeX dependencies are `amsart.cls`, fontenc, inputenc, Latin Modern 
 
 The source uses standard AMS numerical citations and a `thebibliography` environment, following Section 7 of the [AMS Author Handbook](https://ctan.math.washington.edu/tex-archive/info/amscls-doc/Author_Handbook_Journals.pdf). Original source URLs and exact revisions are retained. The supplied descriptive title for the untitled announcement in reference [1] is enclosed in square brackets.
 
-No manual page breaks, margin overrides, table scaling, or decorative layout are used. Tables are sized to the normal AMS text width. Final pagination, line breaking, font embedding, and link behavior require the actual Overleaf build.
+No manual page breaks, margin overrides, table scaling, or decorative layout are used. Tables are sized to the normal AMS text width. The included PDF has been inspected for pagination, line breaking, embedded fonts, and link targets; repeat these checks for any later build.
 
 ## Validation status
 
-Source-level checks cover the author metadata, required AMS commands, balanced LaTeX structure, citation keys, both table contents, mathematical observations, original source links, relative documentation links, public-file privacy, and CFF schema validity. These checks do not establish successful LaTeX compilation. PDF metadata, extracted text, fonts, page count, and visual layout remain unverified until the final PDF is returned.
+Inspection on 28 November 2026 covered all five rendered pages, extracted text, metadata, embedded fonts, and PDF link targets. The title, author, full affiliation, academic email, revised abstract, section sequence, both tables, Dell paragraph, Mathlib-status sentence, results, and bibliography agree with the current source at the content level. No unresolved citation marker, clipping, or missing page was observed. All listed fonts are embedded with Unicode mappings. The PDF has no embedded files or JavaScript.
 
-Local inspection found no `pdflatex`, `lualatex`, `xelatex`, `tectonic`, or `kpsewhich` executable. Per the author's instruction, the chosen compilation route is Overleaf; no installation or local substitute is attempted.
+Observed PDF metadata:
 
-## Incorporate the returned PDF
+| Field | Value |
+|---|---|
+| Pages and size | 5 pages; A4, 595.276 × 841.89 points |
+| File size | 283,799 bytes |
+| Author | Zoltán Gábor Molnár |
+| Creator | LaTeX with hyperref |
+| Producer | pdfTeX-1.40.29 |
+| Creation and modification dates | `D:20261128011814Z` (28 November 2026, 01:18:14 UTC) |
 
-After verifying that the PDF corresponds to the reviewed source, place it at `paper/REPORT.pdf`. Retain the compilation log privately after checking that it contains no public-path leaks. Record the final page count and PDF provenance in this file, update [FILE_INVENTORY.md](FILE_INVENTORY.md), [README.md](README.md), and [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md), then regenerate the root and evidence checksum manifests and release ZIP.
+These are embedded metadata values, not independently authenticated Overleaf build records. The PDF text matches the revised source at the content level, including the removed Dell section and added certification sentence. No compilation log, embedded source, or source-to-PDF hash attestation is available in the repository; final author review should confirm that this exact PDF is the approved export for deposit.
 
-The file hash for the current `paper/REPORT.tex` is recorded in [SHA256SUMS](SHA256SUMS). If the source changes, compile and validate the matching PDF before updating the release. The PDF, author review, and license-scope decisions remain outstanding before publication.
+The source remains self-contained apart from the standard TeX dependencies listed above. This review did not compile the source, install software, or run Lean or Comparator.
+
+## Integrity and manual publication
+
+The actual PDF and current source bytes are covered by [SHA256SUMS](SHA256SUMS). Both manifests use paths relative to the repository root; run from that root:
+
+```sh
+sha256sum --check SHA256SUMS
+sha256sum --check evidence/SHA256SUMS
+```
+
+The evidence manifest covers every file in `evidence/` except itself. The root manifest covers every public file except itself, including the evidence manifest and the PDF. Published sanitized-log hashes remain distinct from private original-log hashes.
+
+The revised PDF and current source are covered by the root manifest. Retain any subsequently supplied Overleaf compilation log privately after reviewing it for private paths. Complete final author review, choose a release version, and then prepare the manual deposit described in [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md). No ZIP, release, DOI, or Zenodo upload was created in this cleanup.

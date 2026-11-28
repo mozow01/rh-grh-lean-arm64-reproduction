@@ -29,7 +29,7 @@ All log references below are one-based lines in the published files. Redaction d
 | `comparator-retry.log` | 12,000 | 818,460 | `c183087d0d68c7fa4f94f7f9a4ed53677ecbd546ca1271ce23a1ad9cdc979c88` |
 | `cache-download.log` | 15 | 846 | `932034526d86bff436bd898cf6b2e4d44259b7315745448584aa9faa0f5afd41` |
 
-[SHA256SUMS](SHA256SUMS) covers all files in this evidence directory except itself. Its hashes refer to the published versions, not the private originals. Checksums identify files; they do not authenticate the historical execution.
+[SHA256SUMS](SHA256SUMS) covers all files in this evidence directory except itself, with paths relative to the repository root. Run `sha256sum --check evidence/SHA256SUMS` from that root. Its hashes refer to the published versions, not the private originals. Checksums identify files; they do not authenticate the historical execution.
 
 ### Original-log agreement
 
@@ -219,4 +219,4 @@ The manuscript summarizes checker outcomes from Sutherland's reports; this audit
 
 ## 8. Publication status
 
-The revised [manuscript](../paper/REPORT.md), [reproducibility appendix](../reproducibility/REPRODUCIBILITY.md), and [review questions](../OPEN_QUESTIONS.md) incorporate the recovered evidence. Earlier public versions and all original records are preserved privately. The package is ready for final scientific author review; public deposit awaits the final Overleaf-generated AMS PDF, author review, and license decisions. Nothing has been uploaded or published.
+The revised [manuscript](../paper/REPORT.md), [reproducibility appendix](../reproducibility/REPRODUCIBILITY.md), and [review questions](../OPEN_QUESTIONS.md) incorporate the recovered evidence. Earlier public versions and all original records are preserved privately. The scientific manuscript is approved, the revised five-page [AMS PDF](../paper/REPORT.pdf) is included and inspected against the current source, and [license scopes](../LICENSE-NOTES.md) are documented. [BUILD.md](../BUILD.md) records the author-supplied Overleaf provenance and absence of a compilation log. Manual Zenodo deposit awaits final confirmation of this PDF and public-file/version review. The GitHub repository already exists; no push, release, upload, or DOI reservation has been performed.

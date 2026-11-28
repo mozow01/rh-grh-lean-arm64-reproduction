@@ -7,8 +7,10 @@ Verified against the filesystem on 28 November 2026. Every path below is relativ
 | [BUILD.md](BUILD.md) | Overleaf pdfLaTeX build and final-PDF validation instructions |
 | [CITATION.cff](CITATION.cff) | Citation metadata for Zoltán Gábor Molnár with full BME affiliation |
 | [FILE_INVENTORY.md](FILE_INVENTORY.md) | This verified file inventory |
-| [LICENSE](LICENSE) | Existing repository GPLv3 license text, preserved unchanged; scope confirmation pending |
-| [LICENSE-NOTES.md](LICENSE-NOTES.md) | License decisions and retained third-party attribution |
+| [LICENSE](LICENSE) | Official CC BY 4.0 text for the original manuscript and documentation |
+| [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0) | Official Apache 2.0 text for the two original reproduction scripts |
+| [LICENSE-GPL-3.0](LICENSE-GPL-3.0) | Previous GPLv3 text, preserved for prior grants and the recovered Dell source |
+| [LICENSE-NOTES.md](LICENSE-NOTES.md) | File-specific license scope, generated-record rights, and third-party attribution |
 | [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) | Remaining scientific qualifications and author decisions |
 | [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md) | Manual publication checklist |
 | [README.md](README.md) | Package overview and navigation |
@@ -21,12 +23,13 @@ Verified against the filesystem on 28 November 2026. Every path below is relativ
 | [evidence/EVIDENCE.md](evidence/EVIDENCE.md) | Evidence appendix, exact line references, and quantitative observations |
 | [evidence/RECOVERED_EVIDENCE.md](evidence/RECOVERED_EVIDENCE.md) | Recovered terminal evidence and post-experiment observations |
 | [evidence/SANITIZATION.md](evidence/SANITIZATION.md) | Public log redaction policy |
-| [evidence/SHA256SUMS](evidence/SHA256SUMS) | Checksums of the public evidence files |
+| [evidence/SHA256SUMS](evidence/SHA256SUMS) | Checksums of public evidence files, using repository-root-relative paths |
 | [evidence/cache-download.log](evidence/cache-download.log) | Unchanged Dell cache log; final status recorded separately |
 | [evidence/comparator-retry.log](evidence/comparator-retry.log) | Sanitized complete successful Comparator log |
 | [evidence/rh-build.log](evidence/rh-build.log) | Sanitized complete successful source-build log |
-| [paper/BUILD.md](paper/BUILD.md) | Pointer to Overleaf build instructions and pending-PDF status |
-| [paper/REPORT.md](paper/REPORT.md) | Revised mathematical verification note |
+| [paper/BUILD.md](paper/BUILD.md) | Pointer to Overleaf build provenance and PDF validation |
+| [paper/REPORT.md](paper/REPORT.md) | Reviewed mathematical verification note |
+| [paper/REPORT.pdf](paper/REPORT.pdf) | Included five-page AMS PDF of the revised manuscript |
 | [paper/REPORT.tex](paper/REPORT.tex) | Self-contained official amsart source for Overleaf pdfLaTeX |
 | [reproducibility/REPRODUCIBILITY.md](reproducibility/REPRODUCIBILITY.md) | Reproducibility appendix and read-only quantitative extraction |
 | [reproducibility/RESOURCE_CONTROLS.md](reproducibility/RESOURCE_CONTROLS.md) | Recovered limits and portable execution controls |
@@ -37,9 +40,9 @@ Verified against the filesystem on 28 November 2026. Every path below is relativ
 | [reproducibility/third-party/Apache-2.0.txt](reproducibility/third-party/Apache-2.0.txt) | Retained upstream license |
 | [reproducibility/third-party/GRH-NOTICE.txt](reproducibility/third-party/GRH-NOTICE.txt) | Retained upstream attribution notice |
 
-## Final PDF pending
+## Included AMS PDF
 
-The self-contained `paper/REPORT.tex` uses the official AMS `amsart` class. The author will compile it on Overleaf. `paper/REPORT.pdf` is intentionally absent until the returned PDF has been validated; the previous Writer PDF is preserved privately.
+The self-contained `paper/REPORT.tex` uses the official AMS `amsart` class. The five-page `paper/REPORT.pdf` is included and covered by the root checksum manifest. Its metadata, text, and layout were inspected against the current revised source. [BUILD.md](BUILD.md) records the observed PDF metadata, author-supplied build provenance, and final author-review step. The previous Writer PDF is not included.
 
 ## Private originals
 

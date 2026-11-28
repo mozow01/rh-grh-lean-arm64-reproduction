@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Zoltán Gábor Molnár
+# SPDX-License-Identifier: Apache-2.0
 # Reconstructed procedure incorporating recovered settings; not the exact historical wrapper.
 # Not executed while preparing this package. Uses only a preinstalled toolchain.
 set -euo pipefail

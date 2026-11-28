@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Zoltán Gábor Molnár
+# SPDX-License-Identifier: Apache-2.0
 # Reconstructed cached-reuse procedure; not run during package preparation.
 # This never runs Comparator or independently rechecks the complete RH proof.
 set -euo pipefail
