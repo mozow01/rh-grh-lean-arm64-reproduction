@@ -1,6 +1,6 @@
 # Public file inventory
 
-Verified against the filesystem on 28 November 2026. Every path below is relative to the public package root, **rh-grh-lean-arm64-reproduction/**. All listed files exist.
+Verified against the filesystem on 28 November 2026. Every path below is relative to the public GitHub repository root, **rh-grh-lean-arm64-reproduction/**. All listed files exist.
 
 | Repository-relative path | Role |
 |---|---|
@@ -14,7 +14,7 @@ Verified against the filesystem on 28 November 2026. Every path below is relativ
 | [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) | Remaining scientific qualifications and author decisions |
 | [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md) | Manual publication checklist |
 | [README.md](README.md) | Package overview and navigation |
-| [SHA256SUMS](SHA256SUMS) | Checksums of all public files except this manifest itself |
+| [SHA256SUMS](SHA256SUMS) | GitHub-repository checksums of all public files except this manifest itself |
 | [ZENODO_METADATA.md](ZENODO_METADATA.md) | Zenodo metadata template |
 | [dell-experiment/README.md](dell-experiment/README.md) | Dell evidence provenance and reuse scope |
 | [dell-experiment/RH_Dell_Demo.lean](dell-experiment/RH_Dell_Demo.lean) | Preserved-source transcription matching the reported checksum |
@@ -42,7 +42,7 @@ Verified against the filesystem on 28 November 2026. Every path below is relativ
 
 ## Included AMS PDF
 
-The self-contained `paper/REPORT.tex` uses the official AMS `amsart` class. The five-page `paper/REPORT.pdf` is included and covered by the root checksum manifest. Its metadata, text, and layout were inspected against the current revised source. [BUILD.md](BUILD.md) records the observed PDF metadata, author-supplied build provenance, and final author-review step. The previous Writer PDF is not included.
+The self-contained `paper/REPORT.tex` uses the official AMS `amsart` class. The author-approved five-page `paper/REPORT.pdf` is included in GitHub and covered by the repository's root checksum manifest. Its metadata, text, and layout were inspected against the current revised source. [BUILD.md](BUILD.md) records the observed PDF metadata and author-supplied build provenance. For manual Zenodo deposit, the PDF will be uploaded separately as `RH_GRH_Verification_Note.pdf`, so the reproducibility ZIP will omit `paper/REPORT.pdf` and contain its own archive-specific root checksum manifest. The previous Writer PDF is not included.
 
 ## Private originals
 

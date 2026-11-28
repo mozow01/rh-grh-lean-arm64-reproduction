@@ -1,6 +1,6 @@
 # Build the AMS manuscript on Overleaf
 
-**Status: revised five-page AMS PDF included and inspected.** The current [paper/REPORT.pdf](paper/REPORT.pdf) contains the manuscript revision that reduces the Dell example to one paragraph and clarifies the Mathlib status. The author identified Overleaf as the compilation route; the PDF metadata identifies pdfTeX, but no Overleaf compilation log is in this repository. The source uses the official `amsart` class and A4 format. No local compilation was performed in this review.
+**Status: author-approved five-page AMS PDF included and inspected.** The current [paper/REPORT.pdf](paper/REPORT.pdf) contains the manuscript revision that reduces the Dell example to one paragraph and clarifies the Mathlib status. The author reports generating this PDF on Overleaf; its metadata identifies pdfTeX, but no Overleaf compilation log is in this repository. The source uses the official `amsart` class and A4 format. No local compilation was performed in this review.
 
 ## Compile future revisions with pdfLaTeX
 
@@ -38,7 +38,7 @@ Observed PDF metadata:
 | Producer | pdfTeX-1.40.29 |
 | Creation and modification dates | `D:20261128011814Z` (28 November 2026, 01:18:14 UTC) |
 
-These are embedded metadata values, not independently authenticated Overleaf build records. The PDF text matches the revised source at the content level, including the removed Dell section and added certification sentence. No compilation log, embedded source, or source-to-PDF hash attestation is available in the repository; final author review should confirm that this exact PDF is the approved export for deposit.
+These are embedded metadata values, not independently authenticated Overleaf build records. The PDF text matches the revised source at the content level, including the removed Dell section and added certification sentence. No compilation log, embedded source, or source-to-PDF hash attestation is available in the repository; the author has approved this exact PDF for deposit.
 
 The source remains self-contained apart from the standard TeX dependencies listed above. This review did not compile the source, install software, or run Lean or Comparator.
 
@@ -53,4 +53,4 @@ sha256sum --check evidence/SHA256SUMS
 
 The evidence manifest covers every file in `evidence/` except itself. The root manifest covers every public file except itself, including the evidence manifest and the PDF. Published sanitized-log hashes remain distinct from private original-log hashes.
 
-The revised PDF and current source are covered by the root manifest. Retain any subsequently supplied Overleaf compilation log privately after reviewing it for private paths. Complete final author review, choose a release version, and then prepare the manual deposit described in [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md). No ZIP, release, DOI, or Zenodo upload was created in this cleanup.
+The revised PDF and current source are covered by the root manifest. Retain any subsequently supplied Overleaf compilation log privately after reviewing it for private paths. A draft Zenodo ZIP has been created and inspected; the final ZIP must be rebuilt from the reviewed GitHub commit after these corrections are committed and pushed. The PDF remains in this repository but will be uploaded separately, outside that ZIP. See [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md) for the remaining manual steps. No release, DOI, or Zenodo upload has occurred.

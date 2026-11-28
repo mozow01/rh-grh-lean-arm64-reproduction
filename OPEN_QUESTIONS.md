@@ -22,10 +22,9 @@ The author is Zoltán Gábor Molnár. The supplied affiliation is Department of 
 
 The author has approved the scientific manuscript, including its formal-statement interpretation, recovered-evidence attribution, and AI disclosure.
 
-1. Confirm the included, inspected five-page PDF is the author-approved export of the revised AMS source for deposit. No compilation log or exact source-to-PDF attestation is available. See [BUILD.md](BUILD.md).
-2. Review the implemented mixed-license scope in [LICENSE-NOTES.md](LICENSE-NOTES.md), including the retained GPLv3 Dell source and generated-record exceptions. No new Apache grant for that preserved source is established.
-3. Review the final public files, choose a fixed version, and approve the manual deposit package.
+1. Review the implemented mixed-license scope in [LICENSE-NOTES.md](LICENSE-NOTES.md), including the retained GPLv3 Dell source and generated-record exceptions. No new Apache grant for that preserved source is established.
+2. Review the final public files and corrections, confirm the deposit version, and approve the rebuilt manual deposit package. A draft ZIP has already been created and inspected.
 
 The manuscript does not assert identity of the original, readable, compact, and community formal environments, or identity with other researchers' proof exports. Machine verification and human mathematical understanding remain distinct.
 
-The intended destinations are the author's GitHub repository and manual **Zenodo** deposit. The package retains the requested repository layout. Its scientific content is approved, the revised AMS PDF is included, and license scopes are documented. Manual Zenodo deposit awaits final confirmation of this PDF, public-file review, and version selection. The GitHub repository already exists; no push, release, upload, or DOI reservation has been performed.
+The intended destinations are the author's GitHub repository and manual **Zenodo** deposit. Its scientific content and five-page AMS PDF are approved, and license scopes are documented. The PDF remains in GitHub but will be uploaded separately from the reproducibility ZIP. Manual Zenodo deposit awaits review and publication of these repository corrections, a final ZIP rebuilt from the published commit, and deposit-version confirmation. No Zenodo upload or DOI reservation has occurred.
