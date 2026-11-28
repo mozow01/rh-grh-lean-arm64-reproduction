@@ -1,6 +1,6 @@
 # Independent Reproduction of the Riemann Hypothesis Lean Verification on NVIDIA DGX Spark (ARM64)
 
-**Verification note — [five-page AMS PDF](REPORT.pdf) and revised source available**
+The authoritative publication is the [five-page AMS PDF](REPORT.pdf); its LaTeX source is [REPORT.tex](REPORT.tex).
 
 Author: **Zoltán Gábor Molnár**  
 Department of Algebra and Geometry, Institute of Mathematics, Faculty of Natural Sciences, Budapest University of Technology and Economics, Budapest, Hungary.
@@ -41,9 +41,9 @@ The compact project's interface specifies five targets:
 | Target | Mathematical content |
 |---|---|
 | `riemannHypothesis` | Mathlib's `RiemannHypothesis` |
-| `riemannZeta_eq_zero_re` | Zeta zeros other than negative even integers, with the pole point excluded, satisfy $\operatorname{Re}(s)=\tfrac{1}{2}$ |
-| `LFunction_ne_zero_of_half_lt_re` | Dirichlet $L$-functions are nonzero for $\operatorname{Re}(s)>\tfrac{1}{2}$, except for the principal-character pole |
-| `LFunction_eq_zero_re` | Dirichlet $L$-function zeros in $0<\operatorname{Re}(s)<1$ satisfy $\operatorname{Re}(s)=\tfrac{1}{2}$ |
+| `riemannZeta_eq_zero_re` | Zeta zeros other than negative even integers, with the pole point excluded, satisfy $\mathrm{Re}(s)=\tfrac{1}{2}$ |
+| `LFunction_ne_zero_of_half_lt_re` | Dirichlet $L$-functions are nonzero for $\mathrm{Re}(s)>\tfrac{1}{2}$, except for the principal-character pole |
+| `LFunction_eq_zero_re` | Dirichlet $L$-function zeros in $0<\mathrm{Re}(s)<1$ satisfy $\mathrm{Re}(s)=\tfrac{1}{2}$ |
 | `LFunction_eq_zero_re_of_isPrimitive` | The preceding assertion for primitive characters |
 
 The Dirichlet statements quantify over nonzero natural moduli and $\mathbb{C}$-valued characters. “GRH” here therefore means Dirichlet GRH. The zeta formulation explicitly excludes $s=1$, distinguishing the analytic pole from the total function used in Lean. The precise declarations are given by the pinned project interface and Mathlib definition [5, 7].
